@@ -1,14 +1,16 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import "./index.css";
 import MenuContainer from "./MenuContainer";
-import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
 
-const theme = createMuiTheme({
+const theme = createTheme({
     typography: {
         fontFamily: '"Noto Sans KR", serif'
     }
 })
 
 
-ReactDOM.render(<MuiThemeProvider theme={theme}><MenuContainer /></MuiThemeProvider>, document.querySelector("#container"));
+const container = document.querySelector("#container");
+const root = createRoot(container);
+root.render(<ThemeProvider theme={theme}><MenuContainer /></ThemeProvider>);

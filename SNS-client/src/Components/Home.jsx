@@ -3,48 +3,20 @@ import axios from "axios";
 import $ from "jquery";
 import {} from "jquery.cookie";
 
-import Button from "@material-ui/core/Button";
-import Card from "@material-ui/core/Card";
-import CardActions from "@material-ui/core/CardActions";
-import CardContent from "@material-ui/core/CardContent";
-import CardMedia from "@material-ui/core/CardMedia";
-import CssBaseline from "@material-ui/core/CssBaseline";
-import Grid from "@material-ui/core/Grid";
-import Typography from "@material-ui/core/Typography";
-import { withStyles } from "@material-ui/core/styles";
-import Container from "@material-ui/core/Container";
-import TextField from "@material-ui/core/TextField";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardActions from "@mui/material/CardActions";
+import CardContent from "@mui/material/CardContent";
+import CardMedia from "@mui/material/CardMedia";
+import CssBaseline from "@mui/material/CssBaseline";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+import Container from "@mui/material/Container";
+import TextField from "@mui/material/TextField";
+import Box from "@mui/material/Box";
 
 axios.defaults.withCredentials = true;
 const headers = { withCredentials: true };
-
-const styles = theme => ({
-  icon: {
-    marginRight: theme.spacing(2)
-  },
-  heroContent: {
-    backgroundColor: theme.palette.background.paper,
-    padding: theme.spacing(8, 0, 6)
-  },
-  heroButtons: {
-    marginTop: theme.spacing(4)
-  },
-  cardGrid: {
-    paddingTop: theme.spacing(8),
-    paddingBottom: theme.spacing(8)
-  },
-  card: {
-    height: "100%",
-    display: "flex",
-    flexDirection: "column"
-  },
-  cardMedia: {
-    paddingTop: "56.25%" // 16:9
-  },
-  cardContent: {
-    flexGrow: 1
-  }
-});
 
 class Home extends Component {
   state = {
@@ -103,8 +75,6 @@ class Home extends Component {
   };
 
   render() {
-    const { classes } = this.props;
-
     const writeStyle = {
       display: this.state.writeStyle
     };
@@ -121,7 +91,12 @@ class Home extends Component {
       <div>
         <React.Fragment>
           <CssBaseline />
-          <div className={classes.heroContent}>
+          <Box
+            sx={theme => ({
+              backgroundColor: theme.palette.background.paper,
+              padding: theme.spacing(8, 0, 6)
+            })}
+          >
             <Container maxWidth="sm">
               <Typography
                 component="h1"
@@ -142,8 +117,11 @@ class Home extends Component {
               >
                 당신의 목표는?
               </Typography>
-              <div className={classes.heroButtons} style={writeStyle}>
-                <Grid container spacing={2} justify="center">
+              <Box
+                sx={theme => ({ marginTop: theme.spacing(4) })}
+                style={writeStyle}
+              >
+                <Grid container spacing={2} justifyContent="center">
                   <Grid item>
                     <TextField
                       id="standard-helperText"
@@ -169,21 +147,33 @@ class Home extends Component {
                     </Button>
                   </Grid>
                 </Grid>
-              </div>
+              </Box>
             </Container>
-          </div>
-          <Container className={classes.cardGrid} maxWidth="md">
+          </Box>
+          <Container
+            sx={theme => ({
+              paddingTop: theme.spacing(8),
+              paddingBottom: theme.spacing(8)
+            })}
+            maxWidth="md"
+          >
             {/* End hero unit */}
             <Grid container spacing={6}>
               {this.state.posts.map(posts => (
                 <Grid item key={posts.b_no} xs={12} md={6}>
-                  <Card className={classes.card}>
+                  <Card
+                    sx={{
+                      height: "100%",
+                      display: "flex",
+                      flexDirection: "column"
+                    }}
+                  >
                     <CardMedia
-                      className={classes.cardMedia}
+                      sx={{ paddingTop: "56.25%" }}
                       image="https://source.unsplash.com/random"
                       title="Image title"
                     />
-                    <CardContent className={classes.cardContent}>
+                    <CardContent sx={{ flexGrow: 1 }}>
                       <Typography gutterBottom variant="h5" component="h2">
                         {posts.title}
                       </Typography>
@@ -219,4 +209,4 @@ class Home extends Component {
   }
 }
 
-export default withStyles(styles)(Home);
+export default Home;
