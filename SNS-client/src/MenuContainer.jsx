@@ -8,30 +8,16 @@ import Login from "./Components/Login";
 import { Route, HashRouter, Link as RouterLink } from "react-router-dom";
 import axios from "axios";
 
-import { withStyles } from "@material-ui/core/styles";
-import AppBar from "@material-ui/core/AppBar";
-import Toolbar from "@material-ui/core/Toolbar";
-import Typography from "@material-ui/core/Typography";
-import Button from "@material-ui/core/Button";
-import IconButton from "@material-ui/core/IconButton";
-import HomeIcon from "@material-ui/icons/Home";
-import CssBaseline from "@material-ui/core/CssBaseline";
+import AppBar from "@mui/material/AppBar";
+import Toolbar from "@mui/material/Toolbar";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
+import HomeIcon from "@mui/icons-material/Home";
+import CssBaseline from "@mui/material/CssBaseline";
 
 axios.defaults.withCredentials = true;
 const headers = { withCredentials: true };
-
-const styles = {
-  root: {
-    flexGrow: 1
-  },
-  grow: {
-    flexGrow: 1
-  },
-  menuButton: {
-    marginLeft: -12,
-    marginRight: 20
-  }
-};
 
 class MenuContainer extends Component {
   state = {
@@ -59,8 +45,6 @@ class MenuContainer extends Component {
   };
 
   render() {
-    const { classes } = this.props;
-
     const loginStyle = {
       display: this.state.loginStyle
     };
@@ -74,17 +58,16 @@ class MenuContainer extends Component {
 
     return (
       <div>
-        <div className={classes.root}>
+        <div style={{ flexGrow: 1 }}>
           <AppBar position="static">
             <CssBaseline />
             <HashRouter>
               <Toolbar>
                 <IconButton
-                  className={classes.menuButton}
+                  sx={{ marginLeft: -12, marginRight: 20 }}
                   color="inherit"
                   aria-label="Menu"
                   component={RouterLink}
-                  exact
                   to="/"
                 >
                   <HomeIcon />
@@ -92,7 +75,7 @@ class MenuContainer extends Component {
                 <Typography
                   variant="h6"
                   color="inherit"
-                  className={classes.grow}
+                  sx={{ flexGrow: 1 }}
                 >
                   목표달성 SNS
                 </Typography>
@@ -135,4 +118,4 @@ class MenuContainer extends Component {
   }
 }
 
-export default withStyles(styles)(MenuContainer);
+export default MenuContainer;
